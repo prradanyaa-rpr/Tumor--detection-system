@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Brain Tumor Detection</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1f1c2c, #928dab);
+            color: white;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 20px;
+            font-size: 32px;
+        }
+
+        form {
+            margin-top: 20px;
+        }
+
+        input {
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            background: #ff4b2b;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #ff416c;
+        }
+
+        .status {
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px;
+            width: 280px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        img {
+            width: 100%;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🧠 Brain Tumor Detection System</h1>
+
+<form method="POST" enctype="multipart/form-data">
+    <input type="file" name="image" required>
+    <br><br>
+    <button type="submit">Analyze Scan</button>
+</form>
+
+{% if message %}
+<div class="status">
+    {{ message }}
+</div>
+{% endif %}
+
+<div class="container">
+
+    {% if uploaded_image %}
+    <div class="card">
+        <h3>Original MRI</h3>
+        <img src="{{ uploaded_image }}">
+    </div>
+    {% endif %}
+
+    {% if mask_image %}
+    <div class="card">
+        <h3>Mask (Ground Truth)</h3>
+        <img src="{{ mask_image }}">
+    </div>
+    {% endif %}
+
+    {% if result_image %}
+    <div class="card">
+        <h3>Result</h3>
+        <img src="{{ result_image }}">
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
